@@ -55,10 +55,13 @@ Thumbs.db
 *.ipynb_checkpoints/
 
 # Custom
-*.png
-data
+/data
 *.jpg
-figures
 matts_tests
 projects
 
+
+# --- ltu-gobig figure workflow ---
+/data
+previews/
+*.egg-info/
