@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gobig"
+version = "0.1.0"
+description = "Figure and table generation for the LtU-GoBig CMASS papers"
+requires-python = ">=3.10"
+dependencies = ["numpy", "matplotlib", "h5py", "astropy", "pandas", "scipy", "getdist"]
+
+[tool.setuptools]
+packages = ["gobig"]
+
+[tool.setuptools.package-data]
+gobig = ["*.mplstyle"]

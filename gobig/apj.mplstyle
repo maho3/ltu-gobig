@@ -1,0 +1,61 @@
+# ApJ (aastex631, two-column) figure style for LtU-GoBig papers.
+# Column width 3.35 in, text width 7.1 in. Body text is 10pt Times; figure
+# text is 8pt so a column-width figure reads at ~ caption size.
+
+figure.figsize: 3.35, 2.3
+figure.facecolor: white
+figure.dpi: 150
+figure.constrained_layout.use: False
+
+savefig.dpi: 300
+savefig.bbox: tight
+savefig.pad_inches: 0.02
+savefig.facecolor: white
+
+font.family: serif
+font.serif: STIXGeneral, Times New Roman, DejaVu Serif
+font.size: 8
+mathtext.fontset: stix
+axes.titlesize: 8
+axes.labelsize: 8
+xtick.labelsize: 7
+ytick.labelsize: 7
+legend.fontsize: 7
+legend.title_fontsize: 7
+
+axes.grid: False
+axes.linewidth: 0.6
+axes.prop_cycle: cycler('color', ['000000', 'D55E00', '0072B2', 'E69F00', '009E73', 'CC79A7', '56B4E9', 'F0E442'])
+
+xtick.top: True
+ytick.right: True
+xtick.direction: in
+ytick.direction: in
+xtick.major.width: 0.6
+ytick.major.width: 0.6
+xtick.minor.width: 0.4
+ytick.minor.width: 0.4
+xtick.major.size: 3
+ytick.major.size: 3
+xtick.minor.size: 1.5
+ytick.minor.size: 1.5
+xtick.minor.visible: True
+ytick.minor.visible: True
+xtick.major.pad: 2.5
+ytick.major.pad: 2.5
+
+legend.frameon: False
+legend.loc: best
+legend.handlelength: 1.6
+legend.columnspacing: 1.0
+legend.labelspacing: 0.3
+
+lines.linewidth: 1.0
+lines.markersize: 3
+image.origin: lower
+image.cmap: viridis
+errorbar.capsize: 0
+
+pdf.fonttype: 42
+ps.fonttype: 42
+svg.fonttype: none
