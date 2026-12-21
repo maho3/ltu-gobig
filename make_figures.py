@@ -4,7 +4,7 @@
     python make_figures.py --list
     python make_figures.py data                      # all figures of paper 3
     python make_figures.py data --only 01_footprint  # one figure
-    python make_figures.py validation --prepare --only 01_cmass_vs_mock -- --lhid 663
+    python make_figures.py validation --prepare --only 01_cmass_vs_mock -- --cmass-only
 
 Figures are discovered from figures/<paper>/<dir>/plot.py. Each plot.py defines
 make() -> matplotlib Figure (saved via gobig.style.save) or performs its own
@@ -56,8 +56,7 @@ def main():
     ap.add_argument('--only', action='append', help='figure dir name(s) to run')
     ap.add_argument('--prepare', action='store_true', help='run prepare.py instead of plot.py')
     ap.add_argument('--list', action='store_true')
-    ap.add_argument('rest', nargs=argparse.REMAINDER, help='args after -- go to prepare.py')
-    a = ap.parse_args()
+    a, rest = ap.parse_known_args()   # unknown args are forwarded to prepare.py
 
     figs = discover(a.paper)
     if a.only:
@@ -71,7 +70,7 @@ def main():
             print('nothing matched', file=sys.stderr)
         return
 
-    rest = a.rest[1:] if a.rest[:1] == ['--'] else a.rest
+    rest = rest[1:] if rest[:1] == ['--'] else rest
     failures = 0
     for paper, fdir in figs:
         script = fdir / ('prepare.py' if a.prepare else 'plot.py')

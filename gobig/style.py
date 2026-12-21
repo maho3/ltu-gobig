@@ -39,6 +39,7 @@ def save(fig, paper, name, preview=True, **kw):
     fig.savefig(pdf, **kw)
     if preview:
         png = paths.assert_writable(paths.preview_out(paper, name))
+        kw.pop('dpi', None)
         fig.savefig(png, dpi=150, **kw)
     return pdf
 

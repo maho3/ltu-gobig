@@ -79,13 +79,16 @@ def load_cosmo(lhid, cosmofile='params/latin_hypercube_params.txt'):
     return table[int(lhid)]
 
 
-def closest_lhid(target, cosmofile='params/latin_hypercube_params.txt', exclude_last=True):
-    """lhid whose cosmology is nearest `target` in prior-std-normalised units."""
+def closest_lhid(target, cosmofile='params/latin_hypercube_params.txt', exclude_exact=True):
+    """lhid whose cosmology is nearest `target` in prior-std-normalised units.
+
+    exclude_exact drops rows identical to target (e.g. lhid 2000 is the Quijote
+    fiducial itself in latin_hypercube_params.txt)."""
     table = np.loadtxt(paths.LTU_CMASS / cosmofile)
-    if exclude_last:
-        table = table[:-1]
-    d = (table - np.asarray(target)) / table.std(axis=0)
-    return int(np.argmin(np.linalg.norm(d, axis=1)))
+    d = np.linalg.norm((table - np.asarray(target)) / table.std(axis=0), axis=1)
+    if exclude_exact:
+        d[d == 0] = np.inf
+    return int(np.argmin(d))
 
 
 # ── trained models ────────────────────────────────────────────────────────────
