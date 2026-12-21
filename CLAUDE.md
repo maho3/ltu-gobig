@@ -28,6 +28,8 @@ the ad-hoc analysis scripts many figures descend from).
   repos' `figures/` and `tables/`. `gobig.paths.assert_writable` enforces this; do not bypass it.
 - Latex repos: write the PDF/`.tex` and leave it **uncommitted** there. Never commit in
   `/u/maho3/latex/ltu/*`.
+- Branches: `matt` is the working branch for all edits; the user squash-merges it into `main`
+  periodically. Do not create other branches unless asked.
 - Commits here: plain messages, **no Claude co-author trailer**, no push unless asked. Ask before
   pushing.
 - Figure files are named by content (`cmass_footprint.pdf`), never by figure number; numbers shift.
